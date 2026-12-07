@@ -26,10 +26,15 @@
       {
         "label": "Find me on Bluesky: bsky.app/profile/smartaiintel.com",
         "url": "https://bsky.app/profile/smartaiintel.com"
+      },
+      {
+        "label": "Follow on Flipboard: flipboard.com/@smartainewsdesk",
+        "url": "https://flipboard.com/@smartainewsdesk"
       }
     ],
     "sameAs": [
-      "https://bsky.app/profile/smartaiintel.com"
+      "https://bsky.app/profile/smartaiintel.com",
+      "https://flipboard.com/@smartainewsdesk"
     ]
   }
 ]
