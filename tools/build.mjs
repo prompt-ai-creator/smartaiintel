@@ -42,9 +42,16 @@ for(const file of ['index.html','styles.css','script.js','article.css','homepage
 const authorProfiles=JSON.parse(await fs.readFile('content/authors.json','utf8'));
 const soleAuthor=authorProfiles.length===1?authorProfiles[0].name:'';
 await fs.mkdir('content/articles',{recursive:true});
+// Optional publication gate: content/active-slugs.json, when present, lists the ONLY
+// slugs that may publish. Missing slugs are held, never published. This lets an
+// operator retire posts without deleting files (GitHub web uploads cannot delete).
+let activeSlugs=null;
+try{activeSlugs=JSON.parse(await fs.readFile('content/active-slugs.json','utf8'))}catch{}
+const isActive=slug=>!activeSlugs||activeSlugs.includes(slug);
 const input=await fs.readdir('content/articles');const articles=[],heldArticles=[];
 for(const file of input.filter(f=>f.endsWith('.md'))){
  const slug=file.slice(0,-3);if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw Error(`Invalid slug: ${file}`);
+ if(!isActive(slug)){console.log(`Held (not in active list): ${file}`);continue;}
  const {data:d,content}=matter(await fs.readFile('content/articles/'+file,'utf8'));
  // Unpublished drafts must not block deployment of the existing publication.
  // Approval alone does not override an explicit editorial hold.
@@ -95,7 +102,7 @@ const socialMeta=(title,desc,url)=>`<meta name="description" content="${esc(desc
 const pageDescriptions={about:'About SMARTAI News, an independent digital news publication covering US news, world affairs, security, technology, AI, business and sports.',contact:'Contact SMARTAI News with news tips, reader feedback, press enquiries or correction requests. Email our newsroom or follow us on Bluesky and Flipboard.','editorial-policy':'How SMARTAI News reports, reviews and corrects its journalism: our editorial standards, sourcing rules and corrections policy for readers.',privacy:'SMARTAI News privacy policy: what data we collect, how cookies, analytics and advertising work on smartaiintel.com, and the choices you have.',terms:'Terms of use for SMARTAI News: the rules that apply when you read, share or link to articles and other content published on smartaiintel.com.'};
 const sectionDescriptions={africa:'Africa and diaspora news from SMARTAI News: US, UK, Canada and Europe visas, immigration, deportations, lobbying and policy decisions that affect Nigerians and Africans at home and abroad.','us-news':'Breaking US news from SMARTAI News: Congress, the White House, courts, elections, weather and disasters, with clear context on what happens next.',world:'World news and global affairs from SMARTAI News: diplomacy, summits, Europe, Canada, Russia, Ukraine and China, explained with clear context.',security:'War and security news from SMARTAI News: conflicts, defense, cyberattacks, data breaches and threats, with what they mean for readers.',technology:'Technology and AI news from SMARTAI News: Google Gemini, Anthropic, OpenAI, Nvidia, outages and new launches, explained in plain English.',business:'Business and economy news from SMARTAI News: markets, stocks, IPOs, earnings, the Fed, inflation and jobs, with what it means for your money.',sports:'Sports news from SMARTAI News: NFL, NBA, MLB, soccer, rugby and more, with results, injuries, transfers and what comes next for each team.'};
 const policyLinks='<a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/editorial-policy/">Editorial &amp; Corrections</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a>';
-const shell=(title,body,extra='',includeAds=true)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | SMARTAI News</title><link rel="stylesheet" href="/article.css">${brandIdentityHead}${extra}${includeAds?adsenseHead:''}${bbcBreakingHead}${ownerShieldScript}</head><body><a class="skip" href="#main">Skip to content</a><header class="wrap"><a href="/" style="justify-self:start;font:700 11px Arial;letter-spacing:.8px;color:#555">‹ HOME</a><a class="brand brand-has-logo" href="/" aria-label="SMARTAI News"><img class="brand-logo" src="${brandLogoUrl}" alt="SMARTAI News" width="436" height="372" decoding="async"></a><a href="/articles/" style="justify-self:end;font:700 11px Arial;color:#b80000">All articles →</a></header><nav><div class="wrap"><div id="navlinks" style="display:flex;flex-wrap:wrap;gap:18px"><a href="/">Home</a><a href="/us-news/">US News</a><a href="/world/">World</a><a href="/security/">War &amp; Security</a><a href="/technology/">Technology</a><a href="/business/">Business</a><a href="/sports/">Sports</a><a href="/africa/">Africa</a><a href="/articles/">All Articles</a></div></div></nav><main class="wrap" id="main">${body}</main><footer><div class="wrap"><a class="brand brand-has-logo" href="/" aria-label="SMARTAI News"><img class="brand-logo footer-logo" src="${brandLogoUrl}" alt="SMARTAI News" width="436" height="372" loading="lazy" decoding="async"></a><p>SMARTAI News editorial publication</p><p>${policyLinks}</p><a href="#main">Back to top ↑</a></div></footer></body></html>`;
+const shell=(title,body,extra='',includeAds=true)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | SMARTAI News</title><link rel="stylesheet" href="/article.css">${brandIdentityHead}${extra}${includeAds?adsenseHead:''}${bbcBreakingHead}${ownerShieldScript}</head><body><a class="skip" href="#main">Skip to content</a><header class="wrap"><a href="/" style="justify-self:start;font:700 11px Arial;letter-spacing:.8px;color:#555">‹ HOME</a><a class="brand brand-has-logo" href="/" aria-label="SMARTAI News"><img class="brand-logo" src="${brandLogoUrl}" alt="SMARTAI News" width="436" height="372" decoding="async"></a><a href="/articles/" style="justify-self:end;font:700 11px Arial;color:#b80000">All articles →</a></header><nav><div class="wrap"><div id="navlinks" style="display:flex;flex-wrap:wrap;gap:18px"><a href="/">Home</a><a href="/articles/">All posts</a><a href="/authors/faruk-olayiwola/">Author</a></div></div></nav><main class="wrap" id="main">${body}</main><footer><div class="wrap"><a class="brand brand-has-logo" href="/" aria-label="SMARTAI News"><img class="brand-logo footer-logo" src="${brandLogoUrl}" alt="SMARTAI News" width="436" height="372" loading="lazy" decoding="async"></a><p>SMARTAI News editorial publication</p><p>${policyLinks}</p><a href="#main">Back to top ↑</a></div></footer></body></html>`;
 const publicationPages=JSON.parse(await fs.readFile('content/pages.json','utf8'));
 for(const page of publicationPages){
  if(!['about','contact','editorial-policy','privacy','terms'].includes(page.slug))throw Error('Unexpected policy slug');
@@ -145,12 +152,12 @@ for(const a of articles){
  await fs.mkdir(`${dest}/articles/${a.slug}`,{recursive:true});await fs.writeFile(`${dest}/articles/${a.slug}/index.html`,dedupeSiteName(articlePage(a,brandIdentityHead+adsenseHead+bbcBreakingHead)));
 }
 await fs.mkdir(dest+'/articles',{recursive:true});
-await fs.writeFile(dest+'/articles/index.html',shell('Latest articles',`<div class="breadcrumbs">SMARTAI NEWS / ARTICLES</div><section style="min-height:50vh"><h1>Latest articles</h1>${articles.length?articles.map(a=>`<article style="padding:24px 0;border-bottom:1px solid #ddd"><span class="eyebrow">${esc(a.sectionLabel)}</span><h2><a href="/articles/${a.slug}/">${esc(a.title)}</a></h2><p>${esc(a.summary)}</p><p>By ${esc(a.author)}</p></article>`).join(''):'<p>No articles have been published yet.</p>'}</section>`,`<meta name="robots" content="index,follow"><link rel="canonical" href="${origin}/articles/"><link rel="alternate" type="application/rss+xml" title="SMARTAI News" href="${origin}/rss.xml">${socialMeta('Latest Articles | SMARTAI News','All the latest articles from SMARTAI News: breaking US news, world affairs, security, technology and AI, business and sports, newest first.',`${origin}/articles/`)}`));
+await fs.writeFile(dest+'/articles/index.html',shell('Latest articles',`<div class="breadcrumbs">SMARTAI NEWS / ARTICLES</div><section style="min-height:50vh"><h1>Latest articles</h1>${articles.length?articles.map(a=>`<article style="padding:24px 0;border-bottom:1px solid #ddd"><span class="eyebrow">${esc(a.sectionLabel)}</span><h2><a href="/articles/${a.slug}/">${esc(a.title)}</a></h2><p>${esc(a.summary)}</p><p>By ${esc(a.author)}</p></article>`).join(''):'<p>No articles have been published yet.</p>'}</section>`,`<meta name="robots" content="index,follow"><link rel="canonical" href="${origin}/articles/"><link rel="alternate" type="application/rss+xml" title="SMARTAI News" href="${origin}/rss.xml">${socialMeta('All Posts | SMARTAI News','Every post from SMARTAI News: technology and AI explained plainly, with methods stated and figures dated.',`${origin}/articles/`)}`));
 // Retain the approved homepage verbatim: only add a clearly identified article-list link.
 const rawHomeTemplate=await fs.readFile(dest+'/index.html','utf8');
 let home=homepage(rawHomeTemplate,articles);
-const homeTitle='SMARTAI News | Breaking US News, World Affairs & Global Context';
-const homeDesc='Read SMARTAI News breaking reporting and global analysis across US news, world affairs, war and security, technology, business and sports.';
+const homeTitle='SMARTAI News | Technology and AI, explained plainly';
+const homeDesc='SMARTAI News covers technology and AI: tools tested on a real account, API and subscription prices worked out, privacy settings explained, and claims checked against the source.';
 home=home.replace('</head>',`<link rel="canonical" href="${origin}/"><link rel="alternate" type="application/rss+xml" title="SMARTAI News" href="${origin}/rss.xml"></head>`);
 if(!home.includes('href="/articles/"'))home=home.replace('</nav>','</nav><div style="max-width:1220px;margin:auto;padding:10px 30px;font:12px Arial"><a href="/articles/" style="color:#b80000">Read our published articles →</a></div>');
 home=home.replace('<div class="footer-bottom">',`<div style="padding:18px 0">${policyLinks}</div><div class="footer-bottom">`);
@@ -169,7 +176,7 @@ for(const a of articles){
 await fs.writeFile(dest+'/index.html',stampHomeAssets(home));
 
 // Generate dedicated indexable Category Hub pages (/us-news/, /world/, /security/, /technology/, /business/, /sports/)
-for(const [secSlug,[secLabel]] of Object.entries(sections)){
+for(const [secSlug,[secLabel]] of Object.entries(process.env.ENABLE_SECTION_HUBS==='1'?sections:{})){
  let catHtml=categoryPage(rawHomeTemplate,secSlug,secLabel,articles);
  const catStructured={'@context':'https://schema.org','@type':'CollectionPage',name:`${secLabel} | SMARTAI News`,description:sectionDescriptions[secSlug]||`Latest ${secLabel} reporting, breaking news, and analysis from SMARTAI News.`,url:`${origin}/${secSlug}/`,publisher:publisherSchema};
  catHtml=catHtml.replace('</head>',`${brandIdentityHead}<link rel="canonical" href="${origin}/${secSlug}/"><link rel="alternate" type="application/rss+xml" title="SMARTAI News${secSlug==='africa'?' – Africa & Diaspora':''}" href="${origin}/${secSlug==='africa'?'africa/':''}rss.xml">${socialMeta(`${secLabel} | SMARTAI News`,sectionDescriptions[secSlug]||`Latest ${secLabel} reporting, breaking news, and analysis from SMARTAI News.`,`${origin}/${secSlug}/`)}<script type="application/ld+json">${json(catStructured)}</script>`+adsenseHead+bbcBreakingHead+ownerShieldScript+'</head>');
@@ -184,7 +191,7 @@ for(const [secSlug,[secLabel]] of Object.entries(sections)){
 
 // Generate dedicated IN FOCUS Topic Hub pages (/topics/united-states/, /topics/china/, /topics/russia/, /topics/iran/, /topics/asia-pacific/, /topics/artificial-intelligence/)
 const indexableTopicPaths=[];
-for(const topic of inFocusTopics){
+for(const topic of (process.env.ENABLE_TOPIC_HUBS==='1'?inFocusTopics:[])){
  const matched=matchTopicArticles(topic,articles);
  let topHtml=topicPage(rawHomeTemplate,topic,articles);
  const topicUrl=`${origin}/topics/${topic.slug}/`;
@@ -203,13 +210,18 @@ for(const topic of inFocusTopics){
 
 const indexableArticles=articles.filter(a=>a.indexable===true&&!a.test_only);
 const latestMod=indexableArticles.reduce((m,a)=>a.updated>m?a.updated:m,'');
-const publicPages=['/','/articles/','/authors/faruk-olayiwola/',...Object.keys(sections).map(s=>'/'+s+'/'),...indexableTopicPaths,...publicationPages.map(p=>'/'+p.slug+'/')].map(p=>`<url><loc>${esc(origin+p)}</loc>${(p==='/'||p==='/articles/'||sections[p.slice(1,-1)]||p.startsWith('/topics/'))&&latestMod?`<lastmod>${latestMod}</lastmod>`:''}</url>`).join('');
+const publicPages=['/','/articles/','/authors/faruk-olayiwola/',...publicationPages.map(p=>'/'+p.slug+'/')].map(p=>`<url><loc>${esc(origin+p)}</loc>${(p==='/'||p==='/articles/'||sections[p.slice(1,-1)]||p.startsWith('/topics/'))&&latestMod?`<lastmod>${latestMod}</lastmod>`:''}</url>`).join('');
 const sitemap=publicPages+indexableArticles.map(a=>`<url><loc>${esc(a.url)}</loc><lastmod>${a.updated}</lastmod></url>`).join('');
+// 301 redirects for retired posts: generated from content/redirects.json
+const redirects=JSON.parse(await fs.readFile('content/redirects.json','utf8'));
+const redirectLines=redirects.map(r=>{const f=r.from.replace(/\/$/,'');return `${f} ${r.to} 301\n${f}/ ${r.to} 301`}).join('\n');
+await fs.writeFile(dest+'/_redirects',redirectLines+'\n');
+
 await fs.writeFile(dest+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemap}</urlset>`);
 const nowMs=Date.now(),newsWindowMs=48*60*60*1000;
 const recentNews=indexableArticles.filter(a=>{const publishedMs=new Date(a.date).getTime();return publishedMs<=nowMs&&(nowMs-publishedMs)<=newsWindowMs}).slice(0,1000);
 const newsEntries=recentNews.map(a=>`<url><loc>${esc(a.url)}</loc><lastmod>${a.updated}</lastmod><news:news><news:publication><news:name>SMARTAI News</news:name><news:language>en</news:language></news:publication><news:publication_date>${esc(a.date)}</news:publication_date><news:title>${esc(a.title)}</news:title></news:news></url>`).join('');
-await fs.writeFile(dest+'/news-sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${newsEntries}</urlset>`);
+if(newsEntries)await fs.writeFile(dest+'/news-sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${newsEntries}</urlset>`);
 // ---- RSS feed (Flipboard RSS guidelines: dc:creator, enclosure image >=500px, description >=300 chars, full content) ----
 const cdata=s=>'<![CDATA['+String(s).replace(/\]\]>/g,']]]]><![CDATA[>')+']]>';
 const decodeEnt=s=>s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
@@ -251,17 +263,15 @@ const rssItems=await rssItemsFor(rssOrder);
 await fs.writeFile(dest+'/rss.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>SMARTAI News</title><link>${origin}/</link><description>Breaking US news, world affairs, security, technology, business and sports from SMARTAI News.</description><language>en-us</language><image><url>${origin}/assets/smartai-news-icon-512.png</url><title>SMARTAI News</title><link>${origin}/</link></image><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/><atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/>${latestMod?`<lastBuildDate>${esc(new Date(latestMod).toUTCString())}</lastBuildDate>`:''}${rssItems}</channel></rss>`);
 // Africa & Diaspora has its own feed so it never mixes into the US-focused main feed, Breaking bar or Up Next.
 {
- const afList=[...indexableArticles].filter(a=>a.section==='africa').sort((x,y)=>lastActivity(y)-lastActivity(x));
- const afMod=afList.reduce((m,a)=>a.updated>m?a.updated:m,'');
- await fs.mkdir(dest+'/africa',{recursive:true});
- await fs.writeFile(dest+'/africa/rss.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>SMARTAI News – Africa &amp; Diaspora</title><link>${origin}/africa/</link><description>${esc(sectionDescriptions.africa)}</description><language>en</language><image><url>${origin}/assets/smartai-news-icon-512.png</url><title>SMARTAI News – Africa &amp; Diaspora</title><link>${origin}/africa/</link></image><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/><atom:link href="${origin}/africa/rss.xml" rel="self" type="application/rss+xml"/>${afMod?`<lastBuildDate>${esc(new Date(afMod).toUTCString())}</lastBuildDate>`:''}${await rssItemsFor(afList)}</channel></rss>`);
 }
 await fs.writeFile(dest+'/schedule-manifest.json',JSON.stringify({generatedAt:new Date().toISOString(),articleCount:indexableArticles.length,heldArticles,latestArticles:indexableArticles.slice(0,10).map(a=>({url:a.url,section:a.section,date:a.date,updated:a.updated}))}));
 const indexNowKey='8f4a2c91e7b04d63a5c8192e0f3b7d4a';
 await fs.writeFile(`${dest}/${indexNowKey}.txt`,indexNowKey);
 await fs.writeFile(dest+'/ads.txt','google.com, pub-7562364456725440, DIRECT, f08c47fec0942fa0\n');
-await fs.writeFile(dest+'/_redirects','/privacy-policy /privacy/ 301\n/privacy-policy/ /privacy/ 301\n/corrections /editorial-policy/ 301\n/corrections/ /editorial-policy/ 301\n/terms-of-use /terms/ 301\n/terms-of-use/ /terms/ 301\n');
-await fs.writeFile(dest+'/robots.txt',`User-agent: *\nDisallow: /admin/\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/news-sitemap.xml\nSitemap: ${origin}/rss.xml\n`);
+await fs.appendFile(dest+'/_redirects','/privacy-policy /privacy/ 301\n/privacy-policy/ /privacy/ 301\n/corrections /editorial-policy/ 301\n/corrections/ /editorial-policy/ 301\n/terms-of-use /terms/ 301\n/terms-of-use/ /terms/ 301\n');
+await fs.writeFile(dest+'/robots.txt',`User-agent: *\nDisallow: /admin/\nSitemap: ${origin}/sitemap.xml
+Sitemap: ${origin}/rss.xml
+`);
 let headers=await fs.readFile(dest+'/_headers','utf8').catch(()=>'/*\n  Cache-Control: no-cache\n');
 headers+=`\n/favicon.ico\n  Cache-Control: public, max-age=86400\n/favicon-48x48.png\n  Cache-Control: public, max-age=86400\n/favicon-96x96.png\n  Cache-Control: public, max-age=86400\n/favicon-192x192.png\n  Cache-Control: public, max-age=86400\n/apple-touch-icon.png\n  Cache-Control: public, max-age=86400\n/ads.txt\n  Cache-Control: no-cache\n/sw.js\n  Cache-Control: no-store, no-cache, must-revalidate, max-age=0\n/manifest.json\n  Cache-Control: no-cache\n/schedule-manifest.json\n  Cache-Control: no-store, no-cache, must-revalidate, max-age=0\n  X-Robots-Tag: noindex, nofollow\n/news-sitemap.xml\n  Cache-Control: no-store, no-cache, must-revalidate, max-age=0\n/sitemap.xml\n  Cache-Control: no-store, no-cache, must-revalidate, max-age=0\n/rss.xml\n  Cache-Control: no-store, no-cache, must-revalidate, max-age=0\n  Link: <https://pubsubhubbub.appspot.com/>; rel="hub", <${origin}/rss.xml>; rel="self"\n/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`;await fs.writeFile(dest+'/_headers',headers);
 // A top-level 404.html disables Cloudflare Pages SPA fallback for missing routes.

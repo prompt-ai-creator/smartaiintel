@@ -1,0 +1,912 @@
+[
+ {
+  "from": "/articles/anthropic-ipo-price-range-70-to-78-nasdaq-valuation/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/anthropic-ipo-six-times-oversubscribed-90-billion-raise-nvidia-anchor/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/anthropic-stock-ant-opens-111-50-nasdaq-debut-how-to-buy-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/army-detonate-lead-azide-iowa-army-ammunition-plant-middletown-lead-dust-friday-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/arsene-wenger-fifa-presidency-gianni-infantino/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/attorney-general-todd-blanche-military-base-bessent-rubio-iran-threats/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/australia-32-12-new-zealand-kangaroos-fourth-straight-rugby-league-world-cup-final-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/australia-34-10-new-zealand-jillaroos-fourth-straight-womens-rugby-league-world-cup-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/bbc-womens-footballer-of-the-year-2026-nominees/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/bengals-beat-steelers-38-18-burrow-409-yards-chase-231-afc-north-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/berkshire-buybacks-third-quarter-2026-earnings/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/bessent-nvidia-dramatic-shakeup-outside-ceo-board-10-days-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/bills-beat-vikings-josh-allen-nfl-trade-deadline-jaguars/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/bitcoin-falls-below-60000-first-time-since-july-ai-selloff-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/bitcoin-plunges-below-69000-ethereum-under-2000-treasury-yields/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/bmw-recalls-720796-vehicles-park-outside-fire-warning-nhtsa/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/boeing-cuts-2500-commercial-jet-jobs-softbank-7-billion-ai-loss/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/cade-cunningham-52-points-no-turnovers-pistons-beat-wizards-double-ot/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/cam-schlittler-jacob-misiorowski-win-unanimous-2026-mlb-cy-young-awards/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/carney-meets-xi-shenzhen-apec-china-canada-relations-stable-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/carney-trump-meeting-shenzhen-apec-tariffs-cusma-what-is-at-stake-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/cerebras-surges-17-percent-microsoft-ai-chip-deal-cisco-forecast/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/chelsea-xabi-alonso-lineup-changes-sunderland-audit/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/china-export-controls/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/china-snubs-japan-takaichi-shenzhen-apec-summit-carney-xi-talks/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/clean-harbors-explosion-fire-la-porte-texas-deer-park-houston-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/commanders-giants-thursday-night-football-injury-report-jj-mccarthy-cam-skattebo/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/commanders-stun-giants-24-21-stefon-diggs-td-rasul-douglas-interception-tnf/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/copper-wire-upgrade-caused-us-ground-stop-duffy-l3harris-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/coreweave-q3-revenue-366-billion-ai-backlog-132-billion-outlook/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/coreweave-surges-22-percent-9-billion-prepayments-micron-wall-street/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/costco-kirkland-whipped-cream-recall-cleaning-chemical-12-states-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/cyclone-akvan-andhra-pradesh-landfall-odisha-evacuations-imd-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/dana-white-trump-meeting-press-secretary-offer/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/de-beers-paris-place-vendome-1-million-euro-daylight-diamond-heist/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/de-la-fuente-no-racism-in-spain-tuchel-england-nations-league-madrid-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/earthquake-los-angeles-today-4-4-quake-commerce-usgs-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/eisenkot-bloc-seizes-knesset-committees-netanyahu-gradual-us-military-aid/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/elon-musk-not-maga-regrets-500-million-midterm-spending-dealbook-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/england-78-15-japan-will-joseph-five-tries-equals-record-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/england-beat-australia-135-runs-adelaide-banton-century-atkinson-odi-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/england-guehi-burn-squad/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/england-james-hill-call-up-konsa-croatia/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/exxonmobil-signs-pdvsa-deal-historic-venezuela-oil-return/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/faa-lifts-nationwide-ground-stop-flights-resume-airspace-reopened/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/faa-orders-nationwide-ground-stop-all-us-airports-atc-outage/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/fbi-europol-operation-tornado-354-arrests-234-million-seized/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/fbi-probe-shareholder-lawsuit-nvidia-ceo-jensen-huang/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/fbi-seizes-1-2-billion-stolen-binance-crypto-north-korea-facestealer-gootloader/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/felix-gallardo-dies-80-guadalajara-cartel-kiki-camarena-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/fia-denies-red-bull-ford-2027-f1-engine-upgrades-aduo/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/france-accuses-iran-irgc-cyberattack-700-supermarket-refrigerators/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/france-minimum-wage/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/french-channel-migrant-body-calais-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/g7-paris-ukraine-talks-abu-dhabi-us-russia-negotiations/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/hakeem-jeffries-nominated-house-speaker-first-black-speaker-251-11-vote-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/hegseth-pentagon-briefing-condemns-massie-impeachment-vote/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/hms-vengeance-trident-submarine-returns-record-217-day-patrol-faslane-2026/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/house-blocks-pete-hegseth-impeachment-211-204-judiciary-vote/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/howard-lutnick-stalls-trump-nvidia-china-chip-crackdown-bessent-musk/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/huge-waves-hit-california-coast-mavericks-50-feet-pacifica-flooding-santa-cruz-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/hungary-20m-corruption-probe-orban-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/india-new-zealand-third-odi-hamilton-rain-washout-iyer/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/indonesia-surveillance-controls-presidential-wiretap-probe/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/iran-drones-us-radar-riffa-air-base-bahrain-sirens-hormuz-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/iraq-bars-iran-national-football-team-plane-basra-us-sanctions/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/jaguar-unveils-600kw-itype-08-gen4-stoffel-vandoorne/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/japan-beats-brazil-ancelotti-red-card-friendly-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/jensen-huang-resigns-nvidia-ceo-colette-kress-harvey-jones-601b-wipeout/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/jensen-huang-weighs-comeback-nvidia-ceo-allies-war-room-ft-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/jetblue-flight-1717-severe-turbulence-five-hurt-fort-lauderdale-ponce-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/jim-himes-threatens-spacex-funding-starshield-ukraine-slowdown-musk-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/jim-jordan-elected-house-minority-leader-defeats-scalise/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/judge-blocks-trump-closure-east-potomac-golf-course-trash-island-dc-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/judge-rejects-bbc-bid-dismiss-trump-10-billion-defamation-lawsuit/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/kafr-manda-grenade-attack-three-arrested-israel-police-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/le-tissier-stunner-man-utd-beat-palace-wsl-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/lions-rout-patriots-35-10-munich-drake-maye-aidan-hutchinson-injured-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/mamdani-disbands-nypd-strategic-response-group-srg-tisch-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/man-city-1-1-fulham-haaland-goal-disallowed-anderson-volley-maresca-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/man-utd-carrick-monaco-summit-pochettino/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/manchester-united-sack-michael-carrick-mauricio-pochettino-10m-clause-pierre-sage/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/mary-peltola-wins-alaska-senate-beats-dan-sullivan-democrats-56-seats-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/mauricio-pochettino-tearful-press-conference-official-manchester-united-manager/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/mauricio-pochettino-tells-us-soccer-wants-manchester-united-job-haiti-ties/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/mcilroy-fades-hatton-leads-dubai-world-tour-championship-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/michael-clarke-sandpapergate-probe-cricket-australia-greenberg/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/microsoft-patches-1259-flaws-outlook-zero-day-railway-ai-key-breach/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/modine-skyrockets-33-percent-samsung-talks-8-billion-ai-cooling-buyout/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/nasdaq-tumbles-nvidia-reverses-lower-chip-selloff-traps-dip-buyers/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/netherlands-defense-tno-tomtom-civil-military-logistics/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/noaa-winter-outlook-2026-2027-snow-forecast-el-nino-update/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/northern-ireland-1-0-ukraine-terry-devlin-nations-league-promotion-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/nvidia-approaches-arm-ceo-rene-haas-succeed-jensen-huang/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/nvidia-reclaims-4-trillion-close-third-jensen-huang-affair-paul-weiss/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/october-us-cpi-inflation-beats-forecasts-fed-rate-hike-bets/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/oil-tanker-burns-mine-strait-of-hormuz-iran-threatens-europe-bases/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/paul-george-36-points-tatum-celtics-rout-jaylen-brown-76ers/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/pete-crow-armstrong-yordan-alvarez-win-unanimous-2026-mlb-mvp-awards/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/philippines-carmelle-wins-first-eurovision-asia-sobra-sobra-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/putin-witkoff-kushner-kremlin-talks-european-security-dublin-zelenskyy/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/rams-place-puka-nacua-injured-reserve-mcl-pcl-turf-toe/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/romelu-lukaku-retires-belgium-international-football-94-goals-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/russia-ukraine-agree-major-prisoner-exchange-abu-dhabi-talks/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/sarah-huckabee-sanders-second-term-republican-debate/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/scalise-jordan-house-gop-leadership-vote-thune-senate/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/scotland-beat-australia-15-12-murrayfield-nations-championship-darge-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/scott-colom-unseats-cindy-hyde-smith-mississippi-senate-55-democrat-majority/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/senate-advances-energy-permitting-bill-62-21-ai-data-center-grid-costs/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/senate-republicans-reelect-john-thune-minority-leader-acclamation/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/sothebys-180m-van-gogh-chataigniers-en-fleurs-nazi-duress-claim-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/spacex-tesla-advance-talks-historic-3-4-trillion-merger-december/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/spain-first-general-strike-14-years-housing-crisis-election/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/spain-luis-de-la-fuente-slams-lies-lamine-yamal-privileges-england-clash/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/springboks-team-france-paris-wilco-louw-etzebeth/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/stephen-curry-passes-derozan-warriors-rout-pelicans-streak/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/stephen-curry-ruled-out-two-weeks-torn-oblique-muscle-warriors/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/supreme-court-allows-big-bend-texas-border-wall-construction/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/tanker-collides-riverboat-new-orleans-mississippi-river/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/tesla-cybertruck-deposit-refunds-production-end/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/tinubu-interviewer-diana-london-firm-662000-nigeria-lobbying-fara-dci-group-2026/",
+  "to": "/articles/",
+  "section": "africa"
+ },
+ {
+  "from": "/articles/treasury-secretary-scott-bessent-moves-military-base-iran-threats/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/trump-administration-health-funding-diversion-rubio/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/trump-administration-name-nvidia-ai-national-champions-wsj-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/trump-appears-to-doze-off-xi-speech-apec-summit-shenzhen-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/trump-blames-biden-faa-ground-stop-duffy-refuses-apology-routers-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/trump-iran-war-militarily-over-qatar-talks-brent-oil-drop/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/trump-judicial-nominee-james-sullivan-22nd-amendment-oh-boy-third-term-coons-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/trump-nvidia-stock-stake-62-million-washington-post-disclosures-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/trump-putin-xi-trilateral-summit-china-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/trump-vance-veterans-day-arlington-kennedy-lawsuit-250-foot-arch/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/trump-warns-iran-pay-price-dirty-bomb-plot-washington-manila-2026/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/uk-france-channel-migration-agreement-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/uk-student-visa-refusals-nigeria-84-percent-credibility-interview-ukvi-2026/",
+  "to": "/articles/",
+  "section": "africa"
+ },
+ {
+  "from": "/articles/us-air-force-kc135-tankers-leave-raf-mildenhall-iran-security/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/us-army-soldier-arrested-uk-suspected-russian-intelligence-espionage/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/us-charges-three-iranian-backed-operatives-uk-raf-fairford-plot/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/us-existing-home-sales-plunge-lowest-level-since-2010-mortgage-rates/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/us-floats-nato-membership-donbas-withdrawal-zelenskyy/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/us-homebuilder-confidence-14-year-low-nahb-46-percent-cut-prices-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/us-jobless-claims-200000-four-week-average-1969-low-treasury-yield-5-percent/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/us-loses-measles-elimination-status-2026/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/us-screwworm-response/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/usaid-closure-global-health-impact-2026/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/victor-wembanyama-40-points-9-blocks-spurs-rout-suns/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/vikings-trade-kirk-cousins-49ers-keenan-allen-pat-murphy-mlb-history/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/virgil-van-dijk-liverpool-netherlands-withdrawal-contract/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/visa-mastercard-jpmorgan-chase-customer-data-leaked-n0n-ransomware-what-to-do-2026/",
+  "to": "/articles/",
+  "section": "security"
+ },
+ {
+  "from": "/articles/vodafone-raises-profit-cash-flow-guidance-first-half-loss/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/wales-beat-new-zealand-35-28-first-win-since-1953-2026/",
+  "to": "/articles/",
+  "section": "sports"
+ },
+ {
+  "from": "/articles/warren-buffett-donates-5-5-billion-berkshire-shares-thanksgiving-letter-2026/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/white-house-warns-oversight-chair-robert-garcia-trump-probes-criminality/",
+  "to": "/articles/",
+  "section": "us-news"
+ },
+ {
+  "from": "/articles/who-are-colette-kress-harvey-jones-nvidia-interim-ceo-chairman/",
+  "to": "/articles/",
+  "section": "business"
+ },
+ {
+  "from": "/articles/witkoff-kushner-arrive-moscow-putin-talks-european-security-donbas-deadlock/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/world-leaders-cop31-antalya-turkey-2035-electrification-climate-deal/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/zelenskyy-witkoff-kushner-dublin-europe-peace-talks-pow-swap-starshield/",
+  "to": "/articles/",
+  "section": "world"
+ },
+ {
+  "from": "/articles/anthropic-claude-ai-claude-code-login-outage-november-13/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/anthropic-claude-sheets-whiteboards-data-microsoft-office-rival/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/anthropic-generator-commitments-ai-power/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/appeals-court-blocks-doj-blanket-demand-journalists-linkedin-data/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/apple-smart-glasses-n50-siri-ai-apps-wwdc-2027-gurman/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/cloudflare-workers-api-replicate-ai-second-outage-november-13/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/fireworks-ai-cloud-breach-hugging-face-open-source-security-warning/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/gemini-4-neon-release-price-benchmarks-who-gets-it-2026/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/google-gmail-australia-safety-bill-age-assurance/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/google-launches-gemini-4-hydrogen-search-api-coding-agents/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/ibm-ends-us-visa-green-card-sponsorship-consulting-roles/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/infineon-ai-data-center-power-chip-forecast-2027/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/intel-sued-shareholders-29-percent-stock-plunge-lip-bu-tan-2026/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/italy-fines-meta-805m-facebook-android-photo-gallery-access-2026/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/jensen-huang-agrees-testify-congress-before-thanksgiving-trump-tim-cook-nvidia/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/markey-google-school-search/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/microsoft-365-outage-disrupts-outlook-teams-copilot-exchange-online/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/nvidia-board-prepares-oust-ceo-jensen-huang-powell-affair-stock-drop/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/nvidia-q3-earnings-beat-115-8-billion-revenue-130-billion-guidance-kress-2026/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/nvidia-rebounds-wachtell-lipton-probe-trump-defends-jensen-huang/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/openai-launches-chatgpt-wallet-visa-mastercard-amex-dots-agents/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/red-hat-nvidia-hybrid-ai-factory-google-tpu-8tx-8i-max-chips/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/spacex-74-billion-supercompute-campuses-starbase-texas-cochise-county-arizona/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/spacex-catches-starship-upper-stage-chopsticks-first-time-flight-15-2026/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/ula-vulcan-launches-40-amazon-leo-satellites-return-to-flight-cape-canaveral-2026/",
+  "to": "/articles/",
+  "section": "technology"
+ },
+ {
+  "from": "/articles/united-airlines-bans-ai-agents-openai-dots-meta-muse-flight-bookings/",
+  "to": "/articles/",
+  "section": "technology"
+ }
+]
