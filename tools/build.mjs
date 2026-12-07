@@ -39,6 +39,8 @@ async function publicationDate(slug,title,notBefore){
 
 await fs.rm(dest,{recursive:true,force:true});await fs.mkdir(dest,{recursive:true});
 for(const file of ['index.html','styles.css','script.js','article.css','homepage-live.js','_headers','manifest.json','sw.js','ads.txt','favicon.ico','favicon-48x48.png','favicon-96x96.png','favicon-192x192.png','apple-touch-icon.png','assets','admin']){try{await fs.cp(path.join(root,file),path.join(dest,file),{recursive:true})}catch(e){if(e.code!=='ENOENT')throw e}}
+const authorProfiles=JSON.parse(await fs.readFile('content/authors.json','utf8'));
+const soleAuthor=authorProfiles.length===1?authorProfiles[0].name:'';
 await fs.mkdir('content/articles',{recursive:true});
 const input=await fs.readdir('content/articles');const articles=[],heldArticles=[];
 for(const file of input.filter(f=>f.endsWith('.md'))){
@@ -68,7 +70,7 @@ for(const file of input.filter(f=>f.endsWith('.md'))){
  const date=stamp(resolvedDate),updated=d.updated?stamp(d.updated):date;if(updated<date)throw Error(`${file}: update predates publication.`);
  if(new Date(date)>new Date())throw Error(`${file}: future publication dates need a scheduled publishing service, not yet configured.`);
  if(d.image){if(!/^\/assets\/[a-zA-Z0-9_./-]+$/.test(d.image)||d.image.includes('..')||!d.image_alt||!d.image_credit)throw Error(`${file}: local image, alt text and rights note required.`);const imgBuf=await fs.readFile(path.join(dest,d.image.slice(1)));d.image=`${d.image}?v=${createHash('md5').update(imgBuf).digest('hex').slice(0,8)}`}
- articles.push({...d,slug,date,updated,rawBody:content,html:md.render(content),sectionLabel:sections[d.section][0],author:d.author==='SmartAIIntel News Desk'?'SmartAIIntel News Desk':sections[d.section][1],url:origin+'/articles/'+slug+'/'});
+ articles.push({...d,slug,date,updated,rawBody:content,html:md.render(content),sectionLabel:sections[d.section][0],author:soleAuthor||d.author||sections[d.section][1],url:origin+'/articles/'+slug+'/'});
 }
 articles.sort((a,b)=>b.date.localeCompare(a.date));
 const bbcCssHash=createHash('md5').update(await fs.readFile(path.join(dest,'assets/bbc-breaking.css'))).digest('hex').slice(0,8);
@@ -100,6 +102,28 @@ for(const page of publicationPages){
  await fs.mkdir(`${dest}/${page.slug}`,{recursive:true});
  await fs.writeFile(`${dest}/${page.slug}/index.html`,shell(page.title,`<article class="article-body" style="max-width:800px;margin:32px auto 64px"><h1>${esc(page.title)}</h1>${md.render(page.body)}</article>`,`<meta name="robots" content="index,follow"><link rel="canonical" href="${origin}/${page.slug}/">${socialMeta(page.title+' | SMARTAI News',pageDescriptions[page.slug]||page.title,`${origin}/${page.slug}/`)}`));
 }
+// Author page — single named author (Faruk Olayiwola). Built from content/authors.json
+// so the Person schema, byline links and page stay in sync with one source of truth.
+for(const au of authorProfiles){
+ const slug=au.url.replace(/^\/|\/$/g,'').split('/').pop();
+ const authorArticles=articles.filter(a=>a.author===au.name).sort((x,y)=>y.date.localeCompare(x.date));
+ const li=a=>`<li style="padding:14px 0;border-bottom:1px solid #e6e6e6"><a href="/articles/${a.slug}/" style="font:700 17px/1.35 Georgia,serif;color:#16181d;text-decoration:none">${esc(a.title)}</a><div style="font:12px Arial;color:#666;margin-top:5px">${esc(a.sectionLabel)} · ${new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</div></li>`;
+ const personSchema={'@context':'https://schema.org','@type':'Person',name:au.name,jobTitle:au.role,description:au.short_bio,url:`${origin}${au.url}`,worksFor:{'@type':'NewsMediaOrganization',name:'SMARTAI News',url:origin+'/'},knowsAbout:['Artificial intelligence','Technology','AI pricing','Fact checking','Semiconductor industry'],...(au.sameAs?.length?{sameAs:au.sameAs}:{})};
+ const bodyHtml=`<div class="breadcrumbs">SMARTAI NEWS / ${esc(au.name.toUpperCase())}</div>
+<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;margin:18px 0 8px">
+<div style="width:112px;height:112px;border-radius:50%;background:#1f3864;color:#fff;display:flex;align-items:center;justify-content:center;font:800 40px/1 Georgia,serif;flex-shrink:0;overflow:hidden">${au.image?`<img src="${esc(au.image)}" alt="${esc(au.name)}" width="112" height="112" style="width:100%;height:100%;object-fit:cover;display:block">`:"FO"}</div>
+<div style="flex:1;min-width:240px"><h1 style="margin:0 0 6px">${esc(au.name)}</h1>
+<p style="font:600 14px/1.5 Arial;color:#b50920;margin:0 0 12px">${esc(au.role)}</p>
+${(au.bio||[au.short_bio]).map(p=>`<p style="font:17px/1.7 Georgia,serif;color:#333;margin:0 0 14px">${esc(p)}</p>`).join('')}
+${au.education?`<p style="font:14px/1.6 Arial;color:#555;margin:0 0 4px"><strong>Education:</strong> ${esc(au.education)}. ${esc(au.experience)}.</p>`:''}
+${(au.links||[]).map(l=>`<p style="margin:12px 0 0"><a href="${esc(l.url)}" rel="me noopener" target="_blank" style="font:700 14px Arial;color:#b50920;text-decoration:underline">${esc(l.label)} ↗</a></p>`).join('')}</div></div>
+${(au.sections||[]).map(sec=>`<h2 style="margin-top:32px">${esc(sec.heading)}</h2>${sec.paras.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}
+<h2 style="margin-top:32px">Articles by ${esc(au.name)}</h2>
+<ul style="list-style:none;padding:0;margin:0">${authorArticles.map(li).join('')||'<li style="color:#666">No articles published yet.</li>'}</ul>`;
+ await fs.mkdir(`${dest}/authors/${slug}`,{recursive:true});
+ await fs.writeFile(`${dest}/authors/${slug}/index.html`,shell(`${au.name}, author`,bodyHtml,`<meta name="robots" content="index,follow"><link rel="canonical" href="${origin}${au.url}">${socialMeta(`${au.name}, author at SMARTAI News`,au.short_bio,`${origin}${au.url}`)}<script type="application/ld+json">${json(personSchema)}</script>`));
+}
+
 // Drop the duplicate og:site_name (brandIdentityHead already provides one).
 const dedupeSiteName=html=>html.replace('<meta content="SMARTAI News" property="og:site_name"/>','');
 for(const a of articles){
@@ -179,7 +203,7 @@ for(const topic of inFocusTopics){
 
 const indexableArticles=articles.filter(a=>a.indexable===true&&!a.test_only);
 const latestMod=indexableArticles.reduce((m,a)=>a.updated>m?a.updated:m,'');
-const publicPages=['/','/articles/',...Object.keys(sections).map(s=>'/'+s+'/'),...indexableTopicPaths,...publicationPages.map(p=>'/'+p.slug+'/')].map(p=>`<url><loc>${esc(origin+p)}</loc>${(p==='/'||p==='/articles/'||sections[p.slice(1,-1)]||p.startsWith('/topics/'))&&latestMod?`<lastmod>${latestMod}</lastmod>`:''}</url>`).join('');
+const publicPages=['/','/articles/','/authors/faruk-olayiwola/',...Object.keys(sections).map(s=>'/'+s+'/'),...indexableTopicPaths,...publicationPages.map(p=>'/'+p.slug+'/')].map(p=>`<url><loc>${esc(origin+p)}</loc>${(p==='/'||p==='/articles/'||sections[p.slice(1,-1)]||p.startsWith('/topics/'))&&latestMod?`<lastmod>${latestMod}</lastmod>`:''}</url>`).join('');
 const sitemap=publicPages+indexableArticles.map(a=>`<url><loc>${esc(a.url)}</loc><lastmod>${a.updated}</lastmod></url>`).join('');
 await fs.writeFile(dest+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemap}</urlset>`);
 const nowMs=Date.now(),newsWindowMs=48*60*60*1000;
